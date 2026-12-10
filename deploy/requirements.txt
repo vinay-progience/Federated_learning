@@ -1,0 +1,6 @@
+# Lean image for the age-split study: no PyTorch (this study only uses numpy and the cohort query).
+numpy==2.5.4
+duckdb==2.0.1         # each hospital's OMOP database
+scikit-learn==1.9.1   # imported by NVFlare's recipe helpers on the admin side
+# Same NVFlare build as the main project (pin the exact commit; switch to a released version before a real pilot).
+nvflare @ git+https://github.com/NVIDIA/NVFlare.git@b5f568f5a4f146d71afbbbc8973210c88a3d4c0a

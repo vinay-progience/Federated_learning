@@ -1,0 +1,6 @@
+__pycache__/
+runs/
+*.duckdb
+*.npy
+*.npz
+*.log

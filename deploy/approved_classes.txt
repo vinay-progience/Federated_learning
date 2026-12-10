@@ -1,0 +1,2 @@
+early_stop_lr.EarlyStopFedAvgLR
+nvflare.app_common.workflows.lr.np_persistor.LRModelPersistor

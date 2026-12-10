@@ -1,0 +1,33 @@
+{
+  "format_version": "1.0",
+  "permissions": {
+    "project_admin": {
+      "submit_job": "any",
+      "clone_job": "any",
+      "manage_job": "any",
+      "download_job": "any",
+      "view": "any",
+      "operate": "none",
+      "shell_commands": "none",
+      "byoc": "none",
+      "server-predeployed-flwr": "none"
+    },
+    "org_admin": {
+      "submit_job": "none",
+      "clone_job": "none",
+      "manage_job": "o:submitter",
+      "download_job": "o:submitter",
+      "view": "any",
+      "operate": "o:site",
+      "shell_commands": "o:site",
+      "byoc": "none",
+      "server-predeployed-flwr": "none"
+    },
+    "lead": {
+      "view": "any"
+    },
+    "member": {
+      "view": "any"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+# Provisioning for the age-split dry run on ONE machine with Docker: a server, three hospitals (young / middle / old), their IT leads and
+# one study admin. Names are fixed (no placeholders) so the commands in README.md work as written.
+#   nvflare provision -p deploy/project.yml -w /tmp/age-dry/ws
+# Output: one signed startup kit per participant (contains private keys: each goes only to its owner).
+api_version: 3
+name: age-split-drug-outcome
+description: One shared drug-outcome model trained by three age-based hospitals, with privacy noise (dry run)
+
+participants:
+  # The server's name IS its DNS name on the Docker network, so the server container must be named exactly this.
+  - name: fl-age-server
+    type: server
+    org: ourorg
+    fed_learn_port: 8002        # the only port hospitals connect to (outbound from them)
+
+  # The hospital names match private_client.py's labels: site-1 = young, site-2 = middle, site-3 = old.
+  - name: site-1
+    type: client
+    org: hospa
+  - name: site-2
+    type: client
+    org: hospb
+  - name: site-3
+    type: client
+    org: hospc
+
+  - name: admin@ourorg.in
+    type: admin
+    org: ourorg
+    role: project_admin
+  - name: it@hospa.in
+    type: admin
+    org: hospa
+    role: org_admin
+  - name: it@hospb.in
+    type: admin
+    org: hospb
+    role: org_admin
+  - name: it@hospc.in
+    type: admin
+    org: hospc
+    role: org_admin
+
+builders:
+  - path: nvflare.lighter.impl.workspace.WorkspaceBuilder
+    args:
+      template_file:
+        - master_template.yml
+  - path: nvflare.lighter.impl.static_file.StaticFileBuilder
+    args:
+      config_folder: config
+  - path: nvflare.lighter.impl.cert.CertBuilder
+    args:
+      root_valid_days: 730
+  - path: nvflare.lighter.impl.signature.SignatureBuilder

@@ -1,7 +1,7 @@
 """Hospital side of the one-model, privacy-protected study. Each round the hospital (1) receives the server's current numbers,
 (2) tests them on ITS OWN patients, (3) hides every patient's influence with noise (dp_report.py), (4) sends only that noisy report.
 No patient record ever leaves, and no local training happens (so there is no client drift, however different the hospitals are).
-The log lines starting with [PRIVATE] are the ones narrate_private.py shows.
+The log lines starting with [PRIVATE] are the ones tools/narrate_private.py shows.
 """
 
 import argparse

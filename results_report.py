@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE)]
+sys.path[:0] = [str(HERE), str(HERE / "tools")]  # tools/grading.py is used by section F
 from causal import columns  # noqa: E402
 from dp_report import privacy_spent, sensitivity  # noqa: E402
 
@@ -205,6 +205,6 @@ if __name__ == "__main__":
     ap.add_argument("--delta", type=float, default=1e-5)
     ap.add_argument("--age_center", type=float, default=2.5)
     ap.add_argument("--age_half", type=float, default=3.0)
-    ap.add_argument("--data_root", help="the hospitals' data folder (e.g. ~/.cache/hospital-fl/omop_age_split): adds the validation against the known answer (section F)")
+    ap.add_argument("--data_root", help="the hospitals' data folder (e.g. ~/hospital-fl/data/omop_age_split): adds the validation against the known answer (section F)")
     a = ap.parse_args()
     report(a.folder, a.noise, a.ridge, a.delta, a.age_center, a.age_half, a.data_root)

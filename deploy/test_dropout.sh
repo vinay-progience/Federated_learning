@@ -4,8 +4,8 @@
 # Every step has a time limit, and progress is printed as it happens (with the time since the start).
 # Needs the four containers running (setup_containers.sh).
 # usage: bash test_dropout.sh [seconds_before_stop=25] [watch_seconds=150] [restart=yes]   (restart=no: site-2 never comes back)
-source ~/flare-main/bin/activate
-REPO=~/age-split-model; W=/tmp/age-dry; IMG=hospital-fl-age:0.1; NET=flnet-age; K=$(ls -d $W/ws/age-split-drug-outcome/prod_00)
+source ~/hospital-fl/env/flare-main/bin/activate
+REPO=~/hospital-fl/age_split; W=/tmp/age-dry; IMG=hospital-fl-age:0.1; NET=flnet-age; K=$(ls -d $W/ws/age-split-drug-outcome/prod_00)
 SITE="--script /opt/hospital-fl/age_split/private_client.py --site_code_dir /opt/hospital-fl/omop_drug_outcome --site_here /opt/hospital-fl/age_split --cdm /data/cdm.duckdb"
 BEFORE=${1:-25}; WATCH=${2:-150}; RESTART=${3:-yes}; LIMIT=$((BEFORE + 2 * WATCH + 60)); OUT=/tmp/age_dropout_admin.log; T0=$SECONDS
 say() { echo "[t=$((SECONDS - T0))s] $*"; }

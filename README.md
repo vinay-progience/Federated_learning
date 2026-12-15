@@ -22,18 +22,25 @@ Synthetic data only. Not clinical evidence.
 | `gen_planted.py` | Generates the synthetic patients with a known answer. Run once, before `split_by_age.py`. |
 | `cohort.py`, `causal.py`, `client.py` | Shared study rules and model design, from the OMOP drug study. |
 | `deploy/` | Docker image, container project settings, hospital approval lists and container test scripts. See `deploy/README.md`. |
+| `tools/` | Helpers for checking runs: `run_private.sh` (plain + private run, then grading), `repeat_private.sh` (same run with several noise seeds), `check_private.py`, `summarize_repeats.py`, `grading.py`, `leakage_test.py`, `narrate_private.py` (readable log). |
+| `runs/` | Saved results of earlier PoC, container, leakage and dropout runs (local only, not on GitHub). |
 
 ## Run it
 
 Needs Python 3.12 and NVIDIA FLARE (pinned commit `b5f568f`), plus `numpy`, `duckdb` and `scikit-learn`.
+Inside `~/hospital-fl` this is the environment `env/flare-main`:
 
 ```bash
-python gen_planted.py                     # 1. make the synthetic patients (about 60,000) -> ~/.cache/hospital-fl/omop_planted
-python split_by_age.py                    # 2. deal them into three hospitals by age   -> ~/.cache/hospital-fl/omop_age_split
+source ~/hospital-fl/env/flare-main/bin/activate
+cd ~/hospital-fl/age_split
+python gen_planted.py                     # 1. make the synthetic patients (about 60,000) -> ~/hospital-fl/data/omop_planted
+python split_by_age.py                    # 2. deal them into three hospitals by age   -> ~/hospital-fl/data/omop_age_split
 python run_private_job.py --env sim --name age_split_private --noise 3 --num_rounds 12 --stop_below 0.02 --average_last 3
 ```
 
 Use `--env poc` for real separate processes on this machine, or follow `deploy/README.md` for containers.
 The plain (no-noise) baseline is `--noise 0 --num_rounds 30 --stop_below 0.001 --average_last 1`.
 
-Generated data and run outputs are not stored in this folder (see `.gitignore`).
+Or run everything at once (plain run, private run, grading): `bash tools/run_private.sh`.
+
+Generated data is stored in `~/hospital-fl/data/`, not in this folder (see `.gitignore`).

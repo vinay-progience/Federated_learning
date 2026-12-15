@@ -7,14 +7,14 @@ Everything below is typed by you, one step at a time, in WSL. Synthetic data onl
 ## 0. Before anything: the three hospitals' data must exist
 
 ```bash
-cd ~/age-split-model && source ~/flare-main/bin/activate
-python split_by_age.py        # writes ~/.cache/hospital-fl/omop_age_split/site-1..3.duckdb (needs omop_planted from gen_planted.py)
+cd ~/hospital-fl/age_split && source ~/hospital-fl/env/flare-main/bin/activate
+python split_by_age.py        # writes ~/hospital-fl/data/omop_age_split/site-1..3.duckdb (needs omop_planted from gen_planted.py)
 ```
 
 ## A. PoC mode (no Docker): real server, three real hospital processes and an admin, all on this machine
 
 ```bash
-cd ~/age-split-model && source ~/flare-main/bin/activate
+cd ~/hospital-fl/age_split && source ~/hospital-fl/env/flare-main/bin/activate
 python run_private_job.py --env poc --name age_poc_private --noise 3 --num_rounds 12 --stop_below 0.02 --average_last 3
 ```
 What it does: NVFlare starts the processes, submits the job, waits, stops everything, and prints where the log files are plus the key
@@ -26,8 +26,8 @@ Differences from the simulator: separate processes, real connections, the job's 
 
 Variables used in every step (paste once per terminal):
 ```bash
-REPO=~/age-split-model; W=/tmp/age-dry; IMG=hospital-fl-age:0.1; NET=flnet-age; DATA=~/.cache/hospital-fl/omop_age_split
-source ~/flare-main/bin/activate; cd $REPO
+REPO=~/hospital-fl/age_split; W=/tmp/age-dry; IMG=hospital-fl-age:0.1; NET=flnet-age; DATA=~/hospital-fl/data/omop_age_split
+source ~/hospital-fl/env/flare-main/bin/activate; cd $REPO
 ```
 
 **B1. Build the image** (a lean one: numpy, duckdb, NVFlare, no PyTorch; the hospital code is baked in, no data and no keys).
@@ -97,7 +97,7 @@ docker exec fl-age-server bash -c 'grep -rh -E "EARLY-STOP|AVERAGING" /workspace
 docker exec fl-age-server bash -c 'find /workspace -name weights.npy -printf "%T+ %p\n" | sort'    # oldest = plain, newest = private
 docker cp fl-age-server:<path of the OLDER weights.npy>  $W/plain.npy
 docker cp fl-age-server:<path of the NEWER weights.npy>  $W/private.npy
-cd $REPO && python check_private.py   # grading script: kept in the main project, not in this folder --plain_file $W/plain.npy --private_file $W/private.npy
+cd $REPO && python tools/check_private.py   # grading script: kept in the main project, not in this folder --plain_file $W/plain.npy --private_file $W/private.npy
 ```
 Expect numbers similar to the simulator's (the noise is random, so not identical). A big difference would mean something in the containers differs.
 

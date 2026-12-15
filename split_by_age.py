@@ -5,7 +5,7 @@ looks different), which is the point of this test.
 Only patients who pass the study's cohort rules are kept (the rest never enter any hospital's cohort anyway), cut into three equal
 thirds by age at their first drug. Writes site-1..3.duckdb (same OMOP tables) and copies truth.json when the source has one.
 
-usage: python split_by_age.py [--source ~/.cache/hospital-fl/omop_planted] [--out ~/.cache/hospital-fl/omop_age_split]
+usage: python split_by_age.py [--source ~/hospital-fl/data/omop_planted] [--out ~/hospital-fl/data/omop_age_split]
 """
 
 import argparse
@@ -25,8 +25,8 @@ VOCAB = ["concept_ancestor", "concept"]
 NAMES = ("young", "middle", "old")
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument("--source", default=str(Path.home() / ".cache/hospital-fl/omop_planted"), help="folder holding site-*.duckdb to re-deal")
-ap.add_argument("--out", default=str(Path.home() / ".cache/hospital-fl/omop_age_split"))
+ap.add_argument("--source", default=str(Path.home() / "hospital-fl/data/omop_planted"), help="folder holding site-*.duckdb to re-deal")
+ap.add_argument("--out", default=str(Path.home() / "hospital-fl/data/omop_age_split"))
 a = ap.parse_args()
 source, out = Path(a.source), Path(a.out)
 files = sorted(source.glob("site-*.duckdb"))

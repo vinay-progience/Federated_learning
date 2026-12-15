@@ -3,8 +3,8 @@
 # server + 3 hospital containers. Needed after every WSL restart (it wipes /tmp/age-dry). The image (B1) must already exist.
 # usage: bash setup_containers.sh        (then the jobs of README.md B6/B7, or test_hospital_rules.sh / test_dropout.sh)
 set -e
-source ~/flare-main/bin/activate
-REPO=~/age-split-model; W=/tmp/age-dry; IMG=hospital-fl-age:0.1; NET=flnet-age; DATA=~/.cache/hospital-fl/omop_age_split
+source ~/hospital-fl/env/flare-main/bin/activate
+REPO=~/hospital-fl/age_split; W=/tmp/age-dry; IMG=hospital-fl-age:0.1; NET=flnet-age; DATA=~/hospital-fl/data/omop_age_split
 cd $REPO
 docker image inspect $IMG >/dev/null 2>&1 || { echo "image $IMG missing: run README.md step B1 first"; exit 1; }
 docker rm -f fl-age-server fl-age-site-1 fl-age-site-2 fl-age-site-3 >/dev/null 2>&1 || true

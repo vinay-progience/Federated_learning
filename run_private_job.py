@@ -1,6 +1,6 @@
 """Start the ONE-model, three-hospital study (young / middle / old patients) with privacy noise on every report, early stopping and
 averaging of the last rounds. Three ways to run it (--env):
-  sim   NVFlare simulator: everything in one process (what run_private.sh uses).
+  sim   NVFlare simulator: everything in one process (what tools/run_private.sh uses).
   poc   NVFlare "proof of concept": a real server, three real hospital processes and an admin, all on this machine, talking over real
         connections. Slower to start; logs go to files (this script prints where, and shows the key lines).
   prod  A real federation (for example the containers in deploy/README.md): needs the admin's startup kit (--kit). The job then ships NO
@@ -62,7 +62,7 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument("--env", choices=["sim", "poc", "prod"], default="sim")
 ap.add_argument("--kit", help="prod only: the admin's startup kit folder")
 ap.add_argument("--username", default="admin@nvidia.com", help="poc/prod: admin user name (the PoC default is admin@nvidia.com)")
-ap.add_argument("--data_root", default=str(Path.home() / ".cache/hospital-fl/omop_age_split"), help="folder with site-1..3.duckdb (split_by_age.py)")
+ap.add_argument("--data_root", default=str(Path.home() / "hospital-fl/data/omop_age_split"), help="folder with site-1..3.duckdb (split_by_age.py)")
 ap.add_argument("--cdm", help="each hospital's database; default <data_root>/<site>.duckdb. In prod a hospital's own FL_SITE_CDM overrides it")
 ap.add_argument("--script", default=str(HERE / "private_client.py"), help="hospital-side client; an absolute path that exists only on the hospitals ships no code")
 ap.add_argument("--site_code_dir", default=str(CODE), help="where the HOSPITAL keeps client.py, cohort.py, causal.py (this folder)")

@@ -8,8 +8,8 @@ Deliberate mess so the cohort rules get exercised: brand-level child concepts th
 with too little follow-up, 5% with a GI bleed before the first drug, and 30% with a later second exposure (must not become the index).
 Sites differ: site-2 is older, site-3 younger, and prior ulcer is commoner at site-1 (so the hospitals are not copies of each other).
 
-usage:  python gen_planted.py [--patients 60000] [--out ~/.cache/hospital-fl/omop_planted] [--seed 0]
-then:   OMOP_DATA_ROOT=~/.cache/hospital-fl/omop_planted bash run_drug_comparison.sh && python planted_check.py
+usage:  python gen_planted.py [--patients 60000] [--out ~/hospital-fl/data/omop_planted] [--seed 0]
+then:   OMOP_DATA_ROOT=~/hospital-fl/data/omop_planted bash run_drug_comparison.sh && python planted_check.py
 """
 
 import argparse
@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 from cohort import CELECOXIB, CONDITIONS, DICLOFENAC, DRUGS, FEATURES, GI_HEMORRHAGE
 
-OUT = Path.home() / ".cache" / "hospital-fl" / "omop_planted"
+OUT = Path.home() / "hospital-fl" / "data" / "omop_planted"
 SITES = {  # share of patients, age shift (decades), prior-ulcer prevalence
     "site-1": (0.50, 0.0, 0.09),
     "site-2": (0.30, +0.5, 0.05),

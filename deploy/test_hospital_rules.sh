@@ -3,8 +3,8 @@
 # Needs B1-B4 of README.md done (image built, kits provisioned, strict policy, data in /tmp/age-dry/data-N).
 # Each test recreates all four containers (fresh server state), sets the rule on all three hospitals, submits one job and reports
 # the job status and each hospital's refusal line.   usage: bash test_hospital_rules.sh
-source ~/flare-main/bin/activate
-REPO=~/age-split-model; W=/tmp/age-dry; IMG=hospital-fl-age:0.1; NET=flnet-age
+source ~/hospital-fl/env/flare-main/bin/activate
+REPO=~/hospital-fl/age_split; W=/tmp/age-dry; IMG=hospital-fl-age:0.1; NET=flnet-age
 K=$(ls -d $W/ws/age-split-drug-outcome/prod_00); cd $REPO
 SITE="--script /opt/hospital-fl/age_split/private_client.py --site_code_dir /opt/hospital-fl/omop_drug_outcome --site_here /opt/hospital-fl/age_split --cdm /data/cdm.duckdb"
 ADMIN="docker run --rm --network $NET -u $(id -u):$(id -g) -e HOME=/tmp --tmpfs /opt/hospital-fl -v $REPO:/job -v $K/admin@ourorg.in:/workspace/admin -w /job $IMG"
